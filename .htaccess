@@ -1,0 +1,27 @@
+RewriteEngine On
+
+# Si le fichier ou dossier existe, l'utiliser directement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Réécriture des URLs
+RewriteRule ^login?$ index.php?action=login [QSA,L]
+RewriteRule ^logout?$ index.php?action=logout [QSA,L]
+
+# Routes admin
+RewriteRule ^admin/dashboard?$ index.php?action=admin_dashboard [QSA,L]
+RewriteRule ^admin/users?$ index.php?action=admin_users [QSA,L]
+RewriteRule ^admin/themes?$ index.php?action=admin_themes [QSA,L]
+RewriteRule ^admin/ideas?$ index.php?action=admin_ideas [QSA,L]
+
+# Routes employé
+RewriteRule ^employee/dashboard?$ index.php?action=employee_dashboard [QSA,L]
+RewriteRule ^employee/idea/submit?$ index.php?action=submit_idea [QSA,L]
+RewriteRule ^employee/idea/view/([0-9]+)?$ index.php?action=view_idea&id=$1 [QSA,L]
+
+# Routes évaluateur
+RewriteRule ^evaluator/dashboard?$ index.php?action=evaluator_dashboard [QSA,L]
+RewriteRule ^evaluator/idea/evaluate/([0-9]+)?$ index.php?action=evaluate_idea&id=$1 [QSA,L]
+
+# Page d'accueil par défaut
+RewriteRule ^$ index.php?action=login [QSA,L]
